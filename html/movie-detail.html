@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Details - CinemaHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/html/index.html" class="navbar-brand">CinemaHub</a>
+      <ul class="nav-links">
+        <li><a href="/html/index.html">Home</a></li>
+        <li><a href="/html/movies.html">Movie</a></li>
+        <li><a href="/html/booking.html">Book Tickets</a></li>
+        <li><a href="/html/my-bookings.html">My Tickets</a></li>
+        <li><a href="/html/profile.html">Profile</a></li>
+        <li><a href="/html/admin.html">Admin</a></li>
+        <li id="navAuth"></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container section">
+    <div id="movieDetail" class="movie-detail"></div>
+
+    <div id="showtimesSection" style="margin:2rem 0">
+      <h3 style="color:white;margin-bottom:1rem">Showtimes</h3>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem">
+        <div>
+          <label style="color:#888;margin-right:0.5rem">Date</label>
+          <input id="showtimeDate" type="date" class="form-control" style="max-width:180px;display:inline-block">
+        </div>
+        <div>
+          <label style="color:#888;margin-right:0.5rem">Cinema</label>
+          <select id="showtimeCinema" class="form-control" style="max-width:200px;display:inline-block">
+            <option value="">All cinemas</option>
+          </select>
+        </div>
+      </div>
+      <div id="showtimesList" class="showtimes-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem"></div>
+    </div>
+
+    <div id="reviewsSection">
+      <h3 style="color:white;margin:2rem 0">Reviews</h3>
+      <div id="reviewsList" class="reviews-list"></div>
+      <div id="reviewLoginPrompt" style="display:none;margin-top:2rem;padding:1rem;background:rgba(229,9,20,0.1);border-radius:8px">
+      <p style="color:#e5e5e5;margin-bottom:0.5rem">Sign in to review this movie</p>
+      <a href="/html/login.html?redirect=%2Fhtml%2Fmovie-detail.html%3Fid%3D" id="reviewLoginLink" class="btn btn-primary">Sign In</a>
+    </div>
+    <div id="addReviewForm" style="display:none;margin-top:2rem">
+        <div class="auth-box" style="max-width:500px">
+          <h4 style="color:white">Write a review</h4>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <div class="rating-stars" id="reviewRatingStars" data-rating="5">
+              <span class="star" data-value="1">★</span>
+              <span class="star" data-value="2">★</span>
+              <span class="star" data-value="3">★</span>
+              <span class="star" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" id="reviewRating" value="5">
+          </div>
+          <div class="form-group">
+            <label>Comment</label>
+            <textarea id="reviewComment" class="form-control" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitReview()">Submit review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container"><p>© CinemaHub</p></div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/movie-detail.js"></script>
+</body>
+</html>

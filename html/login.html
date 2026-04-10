@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In - CinemaHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/html/index.html" class="navbar-brand">CinemaHub</a>
+      <ul class="nav-links">
+        <li><a href="/html/index.html">Home</a></li>
+        <li><a href="/html/movies.html">Movie</a></li>
+        <li><a href="/html/booking.html">Book Tickets</a></li>
+        <li><a href="/html/login.html" class="btn-login">Sign In</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container auth-container">
+    <div class="auth-box">
+      <h2>Sign In</h2>
+      <p style="color:#888;margin-bottom:0.75rem">Account demo: admin/12345 or user/12345</p>
+      <div id="login-error" class="auth-error"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input class="form-control" type="text" id="login-username" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-control" type="password" id="login-password" required>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="handleDemoLogin()" style="width:100%">Sign In</button>
+      </form>
+    </div>
+
+    <div class="auth-box">
+      <h2>Create Account</h2>
+      <div id="register-error" class="auth-error"></div>
+      <form id="register-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input class="form-control" type="text" id="reg-username" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-control" type="email" id="reg-email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-control" type="password" id="reg-password" required>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input class="form-control" type="text" id="reg-fullname">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input class="form-control" type="text" id="reg-phone">
+        </div>
+        <button class="btn btn-primary" type="button" onclick="goHome()" style="width:100%">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    function handleDemoLogin() {
+      const err = document.getElementById('login-error');
+      err.style.display = 'none';
+      const username = document.getElementById('login-username').value;
+      const password = document.getElementById('login-password').value;
+      const ok = loginDemoAccount(username, password);
+      if (!ok) {
+        err.textContent = 'Invalid credentials. Use admin/12345 or user/12345';
+        err.style.display = 'block';
+        return;
+      }
+      const redirect = new URLSearchParams(location.search).get('redirect');
+      window.location.href = (redirect && redirect.startsWith('/')) ? redirect : '/html/index.html';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleDemoLogin();
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('register-error');
+      err.style.display = 'none';
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('reg-username').value,
+            email: document.getElementById('reg-email').value,
+            password: document.getElementById('reg-password').value,
+            fullName: document.getElementById('reg-fullname').value,
+            phone: document.getElementById('reg-phone').value
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          AUTH.setTokens(data.accessToken, data.refreshToken);
+          const redirect = new URLSearchParams(location.search).get('redirect');
+          window.location.href = (redirect && redirect.startsWith('/')) ? redirect : '/html/index.html';
+        } else {
+          err.textContent = data.error || 'Sign up failed';
+          err.style.display = 'block';
+        }
+      } catch (e) {
+        err.textContent = 'Connection error';
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

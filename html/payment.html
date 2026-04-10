@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment - CinemaHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/html/index.html" class="navbar-brand">CinemaHub</a>
+      <ul class="nav-links">
+        <li><a href="/html/index.html">Home</a></li>
+        <li><a href="/html/movies.html">Movie</a></li>
+        <li><a href="/html/booking.html">Book Tickets</a></li>
+        <li><a href="/html/my-bookings.html">My Tickets</a></li>
+        <li><a href="/html/profile.html">Profile</a></li>
+        <li><a href="/html/admin.html">Admin</a></li>
+        <li id="navAuth"></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container section">
+    <div id="paymentContent" class="payment-box">
+      <h2 style="color:white;margin-bottom:1rem">Payment</h2>
+      <p id="bookingInfo" style="color:#888;margin-bottom:1rem"></p>
+      <p id="totalAmount" style="font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:1.5rem"></p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button id="btnPay" class="btn btn-primary" style="flex:1;min-width:150px">Payment</button>
+      </div>
+      <a href="/html/my-bookings.html" class="btn btn-outline" style="display:block;text-align:center;margin-top:1rem">Back to My Tickets</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container"><p>© CinemaHub</p></div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - CinemaHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .admin-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+    .admin-tab { padding:0.5rem 1rem; background:#333; color:#ccc; border:none; cursor:pointer; border-radius:6px; }
+    .admin-tab.active { background:var(--primary); color:white; }
+    .admin-panel { display:none; }
+    .admin-panel.active { display:block; }
+    .admin-table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    .admin-table th, .admin-table td { padding:0.75rem; text-align:left; border-bottom:1px solid #333; color:#e5e5e5; }
+    .admin-form { display:grid; gap:1rem; max-width:400px; margin-bottom:1.5rem; }
+    .form-row { display:flex; gap:0.5rem; align-items:flex-end; }
+    .form-row .form-control { flex:1; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/html/index.html" class="navbar-brand">CinemaHub - Admin</a>
+      <ul class="nav-links">
+        <li><a href="/html/index.html">Home</a></li>
+        <li><a href="/html/admin.html">Admin</a></li>
+        <li id="navAuth"></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container section">
+    <div id="adminDenied" style="display:none;padding:2rem;text-align:center">
+      <p style="color:#ef4444;margin-bottom:1rem">You need Admin access to view this page.</p>
+      <a class="btn btn-primary" href="/html/index.html">Back to Home</a>
+    </div>
+    <div id="adminContent" style="display:none">
+      <h2>System Admin</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="movies">Movie</button>
+        <button class="admin-tab" data-tab="cinemas">Cinema</button>
+        <button class="admin-tab" data-tab="rooms">Rooms</button>
+        <button class="admin-tab" data-tab="showtimes">Showtimes</button>
+        <button class="admin-tab" data-tab="promotions">Promotions</button>
+        <button class="admin-tab" data-tab="users">Accounts</button>
+        <button class="admin-tab" data-tab="reports">Reports</button>
+      </div>
+
+      <div id="panel-movies" class="admin-panel active">
+        <h3>Movie Management</h3>
+        <div class="admin-form">
+          <input id="mTitle" class="form-control" placeholder="Movie Title">
+          <input id="mGenre" class="form-control" placeholder="Genre">
+          <input id="mDuration" class="form-control" type="number" placeholder="Minutes">
+          <input id="mPoster" class="form-control" placeholder="URL poster">
+          <select id="mStatus" class="form-control">
+            <option value="NOW_SHOWING">Now Showing</option>
+            <option value="COMING_SOON">Coming Soon</option>
+            <option value="ENDED">Ended</option>
+          </select>
+          <div class="form-row">
+            <button class="btn btn-primary" onclick="addMovie()">Add Movie</button>
+          </div>
+        </div>
+        <div id="moviesTable"></div>
+      </div>
+
+      <div id="panel-cinemas" class="admin-panel">
+        <h3>Cinema Management</h3>
+        <div class="admin-form">
+          <input id="cName" class="form-control" placeholder="Cinema Name">
+          <input id="cAddress" class="form-control" placeholder="Address">
+          <input id="cCity" class="form-control" placeholder="City">
+          <button class="btn btn-primary" onclick="addCinema()">Add Cinema</button>
+        </div>
+        <div id="cinemasTable"></div>
+      </div>
+
+      <div id="panel-rooms" class="admin-panel">
+        <h3>Room Management</h3>
+        <div class="admin-form">
+          <select id="rCinemaId" class="form-control"></select>
+          <input id="rName" class="form-control" placeholder="Room Name">
+          <input id="rTotalSeats" class="form-control" type="number" placeholder="Seat Count">
+          <input id="rRoomType" class="form-control" placeholder="Type (NORMAL/3D/IMAX)">
+          <button class="btn btn-primary" onclick="addRoom()">Add Room</button>
+        </div>
+        <div id="roomsTable"></div>
+      </div>
+
+      <div id="panel-showtimes" class="admin-panel">
+        <h3>Showtime Management</h3>
+        <div class="admin-form">
+          <select id="sMovieId" class="form-control"></select>
+          <select id="sRoomId" class="form-control"></select>
+          <input id="sStartTime" class="form-control" type="datetime-local" placeholder="Showtime">
+          <input id="sPrice" class="form-control" type="number" placeholder="Ticket Price">
+          <button class="btn btn-primary" onclick="addShowtime()">Add Showtime</button>
+        </div>
+        <div id="showtimesTable"></div>
+      </div>
+
+      <div id="panel-promotions" class="admin-panel">
+        <h3>Promotion Management</h3>
+        <div class="admin-form">
+          <input id="pCode" class="form-control" placeholder="Code">
+          <input id="pDesc" class="form-control" placeholder="Description">
+          <input id="pPercent" class="form-control" type="number" placeholder="% off">
+          <input id="pFrom" class="form-control" type="date" placeholder="From Date">
+          <input id="pTo" class="form-control" type="date" placeholder="To Date">
+          <input id="pMaxUses" class="form-control" type="number" placeholder="Max Usage Count" value="1000">
+          <button class="btn btn-primary" onclick="addPromotion()">Add Promotion</button>
+        </div>
+        <div id="promotionsTable"></div>
+      </div>
+
+      <div id="panel-users" class="admin-panel">
+        <h3>Account Management</h3>
+        <div id="usersTable"></div>
+      </div>
+
+      <div id="panel-reports" class="admin-panel">
+        <h3>Reports</h3>
+        <div>
+          <label>From Date</label>
+          <input id="repFrom" type="date" class="form-control" style="max-width:200px;display:inline-block;margin:0 1rem">
+          <label>To Date</label>
+          <input id="repTo" type="date" class="form-control" style="max-width:200px;display:inline-block;margin:0 1rem">
+          <button class="btn btn-primary" onclick="loadRevenue()">Xem doanh thu</button>
+        </div>
+        <div id="reportsContent" style="margin-top:1.5rem;color:#e5e5e5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
